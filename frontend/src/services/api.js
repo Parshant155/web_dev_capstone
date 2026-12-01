@@ -43,3 +43,4 @@ export const errMsg = (e) => e?.response?.data?.message || e?.message || 'Someth
 export const unwrap = (promise) => promise.then((r) => r.data);
 
 export default api;
+
