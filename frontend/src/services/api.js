@@ -1,6 +1,8 @@
 import axios from 'axios';
 
-const api = axios.create({ baseURL: '/api' });
+const API_URL = import.meta.env.VITE_API_URL || '/api';
+
+const api = axios.create({ baseURL: API_URL });
 
 api.interceptors.request.use((cfg) => {
   const token = localStorage.getItem('accessToken');
@@ -15,12 +17,14 @@ api.interceptors.response.use(
   async (err) => {
     const original = err.config;
     const skip = original?.url?.includes('/auth/login') || original?.url?.includes('/auth/refresh');
-    if (original && err.response?.status === 401 && !original._retry && !skip && localStorage.getItem('refreshToken')) {
+    if (err.response?.status === 401 && !original._retry && !skip && localStorage.getItem('refreshToken')) {
       original._retry = true;
       try {
         refreshing =
           refreshing ||
-          axios.post('/api/auth/refresh', { refreshToken: localStorage.getItem('refreshToken') }).finally(() => (refreshing = null));
+          axios
+            .post(`${API_URL}/auth/refresh`, { refreshToken: localStorage.getItem('refreshToken') })
+            .finally(() => (refreshing = null));
         const { data } = await refreshing;
         localStorage.setItem('accessToken', data.accessToken);
         localStorage.setItem('refreshToken', data.refreshToken);
@@ -28,9 +32,7 @@ api.interceptors.response.use(
         return api(original);
       } catch {
         localStorage.clear();
-        if (!['/', '/login', '/register'].includes(window.location.pathname)) {
-          window.location.href = '/login';
-        }
+        window.location.href = '/login';
       }
     }
     return Promise.reject(err);
