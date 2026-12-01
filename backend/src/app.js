@@ -32,6 +32,9 @@ app.use(express.json({ limit: '1mb' }));
 if (process.env.NODE_ENV !== 'production') {
   app.use(morgan('dev'));
 }
+
+
+
 // Rate limiting
 app.use(
   '/api/auth/login',
