@@ -16,7 +16,7 @@ app.use(helmet());
 app.use(
   cors({
     origin: (
-      process.env.VITE_API_URL|| 'http://localhost:5173'
+      process.env.CLIENT_URL || 'http://localhost:5173'
     )
       .split(',')
       .map((s) => s.trim())
