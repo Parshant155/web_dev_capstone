@@ -183,13 +183,15 @@ export const verifyDoctor = asyncHandler(async (req, res) => {
   if (!doctor) throw new AppError('Doctor not found', 404);
   doctor.verificationStatus = status;
   await doctor.save();
-  notify(
-    doctor.user,
-    status === 'approved' ? 'Profile verified' : 'Profile verification rejected',
-    status === 'approved' ? 'Congratulations! Patients can now book appointments with you.' : 'Your verification was rejected. Please update your profile or contact support.',
-    'verification',
-    { email: true }
-  );
+  if (status === 'approved' || status === 'rejected') {
+    notify(
+      doctor.user,
+      status === 'approved' ? 'Profile verified' : 'Profile verification rejected',
+      status === 'approved' ? 'Congratulations! Patients can now book appointments with you.' : 'Your verification was rejected. Please update your profile or contact support.',
+      'verification',
+      { email: true }
+    );
+  }
   res.json({ data: await doctor.populate(doctorPopulate), message: `Doctor ${status}` });
 });
 

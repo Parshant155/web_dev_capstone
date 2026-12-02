@@ -9,8 +9,8 @@ import { useAuth } from '../context/AuthContext';
 export default function ProfileForm({ showMedical = false }) {
   const { user, setUser } = useAuth();
   const [form, setForm] = useState({
-    name: user.name || '', phone: user.phone || '', gender: user.gender || '',
-    dob: user.dob ? user.dob.slice(0, 10) : '', address: user.address || '', bloodGroup: user.bloodGroup || '',
+    name: user?.name || '', phone: user?.phone || '', gender: user?.gender || '',
+    dob: user?.dob ? user.dob.slice(0, 10) : '', address: user?.address || '', bloodGroup: user?.bloodGroup || '',
   });
   const [pw, setPw] = useState({ currentPassword: '', newPassword: '' });
   const [saving, setSaving] = useState(false);
@@ -54,9 +54,9 @@ export default function ProfileForm({ showMedical = false }) {
   return (
     <div className="grid gap-6 lg:grid-cols-3">
       <div className="card flex flex-col items-center text-center">
-        <Avatar name={user.name} src={user.avatar} size="h-28 w-28" text="text-3xl" />
-        <h3 className="mt-3 font-bold">{user.name}</h3>
-        <p className="text-sm capitalize text-slate-500">{user.role} • {user.email}</p>
+        <Avatar name={user?.name} src={user?.avatar} size="h-28 w-28" text="text-3xl" />
+        <h3 className="mt-3 font-bold">{user?.name}</h3>
+        <p className="text-sm capitalize text-slate-500">{user?.role} • {user?.email}</p>
         <input ref={fileRef} type="file" accept="image/*" hidden onChange={upload} />
         <button className="btn btn-soft mt-4" disabled={uploading} onClick={() => fileRef.current.click()}>
           <Camera size={16} /> {uploading ? 'Uploading...' : 'Change picture'}

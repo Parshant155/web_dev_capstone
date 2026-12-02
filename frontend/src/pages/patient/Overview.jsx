@@ -21,7 +21,7 @@ export default function PatientOverview() {
 
   return (
     <>
-      <PageHeader title={`Hello, ${user.name.split(' ')[0]} 👋`} subtitle="Here's a summary of your health activity.">
+      <PageHeader title={`Hello, ${(user?.name || 'there').split(' ')[0]} 👋`} subtitle="Here's a summary of your health activity.">
         <Link to="/patient/doctors" className="btn btn-primary">Find a doctor <ArrowRight size={16} /></Link>
       </PageHeader>
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">

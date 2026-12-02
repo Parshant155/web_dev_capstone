@@ -65,7 +65,7 @@ export default function AdminUsers({ role }) {
                     <td className="td">{fmtDate(u.createdAt)}</td>
                     <td className="td"><StatusBadge status={u.isActive ? 'active' : 'inactive'} /></td>
                     <td className="td">
-                      {u._id !== me._id && u.role !== 'admin' && (
+                      {u._id !== me?._id && u.role !== 'admin' && (
                         <div className="flex justify-end gap-2">
                           <button className="btn btn-outline btn-sm" onClick={() => toggle(u)}>{u.isActive ? <><UserX size={14} /> Deactivate</> : <><UserCheck size={14} /> Activate</>}</button>
                           <button className="btn btn-outline btn-sm text-red-600" onClick={() => remove(u)} aria-label="Delete"><Trash2 size={14} /></button>

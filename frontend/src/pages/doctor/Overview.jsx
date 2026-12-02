@@ -22,7 +22,7 @@ export default function DoctorOverview() {
 
   return (
     <>
-      <PageHeader title={`Welcome, Dr. ${user.name}`} subtitle="Your practice at a glance.">
+      <PageHeader title={`Welcome, Dr. ${user?.name || ''}`} subtitle="Your practice at a glance.">
         <Link to="/doctor/appointments" className="btn btn-primary">Manage appointments</Link>
       </PageHeader>
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">

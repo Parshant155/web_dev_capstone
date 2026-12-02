@@ -10,18 +10,21 @@ import { notFound, errorHandler } from './middleware/error.js';
 
 const app = express();
 
+// Trust reverse proxy (Render, etc.) so express-rate-limit reads X-Forwarded-For accurately
+app.set('trust proxy', 1);
+
 // Security middleware
 app.use(helmet());
 
+const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
+  .split(',')
+  .map((s) => s.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
+
 app.use(
   cors({
-    origin: (
-      process.env.CLIENT_URL || 'http://localhost:5173'
-    )
-      .split(',')
-      .map((s) => s.trim())
-      .filter(Boolean),
-    credentials: true
+    origin: allowedOrigins,
+    credentials: true,
   })
 );
 

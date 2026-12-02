@@ -32,7 +32,7 @@ export default function ConsultModal({ appointment, onClose, onSaved }) {
   };
 
   return (
-    <Modal open onClose={onClose} title={`Consultation – ${appointment.patient?.name}`} wide>
+    <Modal open onClose={onClose} title={`Consultation – ${appointment.patient?.name || 'Patient'}`} wide>
       <form onSubmit={submit} className="space-y-4">
         <div><label className="label">Diagnosis *</label><input className="input" value={diagnosis} onChange={(e) => setDiagnosis(e.target.value)} required /></div>
         <div><label className="label">Doctor's notes</label><textarea className="input" rows={2} value={notes} onChange={(e) => setNotes(e.target.value)} /></div>

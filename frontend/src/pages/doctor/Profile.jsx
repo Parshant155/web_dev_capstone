@@ -1,16 +1,17 @@
 import { useState, useEffect } from 'react';
 import toast from 'react-hot-toast';
-import { Plus, Trash2, Save } from 'lucide-react';
+import { Plus, Trash2, Save, UserCircle } from 'lucide-react';
 import useFetch from '../../hooks/useFetch';
 import api, { errMsg } from '../../services/api';
 import Loader from '../../components/Loader';
+import EmptyState from '../../components/EmptyState';
 import PageHeader from '../../components/PageHeader';
 import ProfileForm from '../../components/ProfileForm';
 import { DAYS } from '../../services/utils';
 
 function ProfessionalForm() {
   const specs = useFetch(() => api.get('/specializations'), []);
-  const { data, loading } = useFetch(() => api.get('/doctors/me/profile'), []);
+  const { data, loading, error } = useFetch(() => api.get('/doctors/me/profile'), []);
   const [f, setF] = useState(null);
   const [saving, setSaving] = useState(false);
 
@@ -22,7 +23,9 @@ function ProfessionalForm() {
     });
   }, [data]);
 
-  if (loading || !f) return <Loader />;
+  if (loading) return <Loader />;
+  if (error && !data) return <EmptyState icon={UserCircle} title="Could not load profile" text={error} />;
+  if (!f) return <Loader />;
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
   const setSlot = (i, k, v) => setF({ ...f, schedule: f.schedule.map((s, idx) => (idx === i ? { ...s, [k]: k === 'day' ? Number(v) : v } : s)) });
 
