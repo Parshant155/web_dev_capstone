@@ -16,10 +16,16 @@ app.set('trust proxy', 1);
 // Security middleware
 app.use(helmet());
 
-const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
+const defaultOrigins = [
+  'http://localhost:5173',
+  'https://web-dev-capstone-zbc7.vercel.app',
+  'https://web-dev-capstone-2-y9vr.onrender.com',
+];
+const envOrigins = (process.env.CLIENT_URL || '')
   .split(',')
   .map((s) => s.trim().replace(/\/+$/, ''))
   .filter(Boolean);
+const allowedOrigins = [...new Set([...defaultOrigins, ...envOrigins])];
 
 app.use(
   cors({
